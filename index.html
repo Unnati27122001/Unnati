@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Portfolio — Your Name</title>
+  <meta name="description" content="Student portfolio showcasing projects, skills and contact information." />
+  <style>
+    /* --------------------------
+       Simple, modern portfolio
+       Single-file HTML + CSS + JS
+       -------------------------- */
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --glass: rgba(255,255,255,0.03);
+      --maxw: 1100px;
+      --radius: 14px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071028 0%, #0b1320 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:28px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:54px;height:54px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#4f46e5);
+      display:grid;place-items:center;font-weight:700;color:white;font-size:18px
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    a.btn{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600}
+    a.btn:hover{color:var(--bg);background:linear-gradient(90deg,#fff0 0%, rgba(255,255,255,0.03) 100%)}
+
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius); padding:28px;display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:center;box-shadow:0 6px 24px rgba(2,6,23,0.6)
+    }
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+
+    .intro h1{margin:0;font-size:28px}
+    .intro p{color:var(--muted);margin-top:10px}
+
+    .profile-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:18px;border-radius:12px;text-align:center
+    }
+    .avatar{width:110px;height:110px;border-radius:18px;background:linear-gradient(180deg,#0ea5a9, #7c3aed);margin:0 auto 12px;display:grid;place-items:center;font-weight:700}
+    .cta-row{display:flex;gap:8px;justify-content:center;margin-top:12px}
+    .pill{padding:8px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-weight:600}
+
+    main{margin-top:26px;display:grid;grid-template-columns:2fr 1fr;gap:18px}
+    @media (max-width:900px){main{grid-template-columns:1fr}}
+    section.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px}
+    h2{margin:0 0 12px 0}
+
+    /* Projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media (max-width:700px){.projects-grid{grid-template-columns:1fr}}
+    .project{
+      padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);border:1px solid rgba(255,255,255,0.02);
+    }
+    .project h3{margin:6px 0 0 0}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{font-size:13px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* Skills */
+    .skill{margin-bottom:10px}
+    .meter{height:10px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
+    .meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#06b6d4);width:40%}
+
+    /* Contact */
+    form{display:grid;gap:10px}
+    input,textarea,button{font:inherit;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    textarea{min-height:100px}
+    button.primary{background:linear-gradient(90deg,var(--accent),#06b6d4);border:none;color:#051126;font-weight:700}
+
+    footer{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:var(--muted)}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .flex{display:flex;gap:12px;align-items:center}
+    .center{display:grid;place-items:center}
+
+    /* subtle animations */
+    .fade-in{opacity:0;transform:translateY(6px);animation:fadeIn .6s forwards}
+    @keyframes fadeIn{to{opacity:1;transform:none}}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,23,0.6);z-index:60}
+    .modal.open{display:grid}
+    .modal .panel{max-width:880px;width:95%;background:var(--card);padding:18px;border-radius:12px}
+
+    /* print-friendly */
+    @media print{body{background:white;color:black} .logo,.cta-row,nav,footer{display:none} .hero, .card{border:none;box-shadow:none}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">YN</div>
+        <div>
+          <div style="font-weight:700">Your Name</div>
+          <div class="muted" style="font-size:13px">Student — Computer Science • University</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#projects" class="btn">Projects</a>
+        <a href="#skills" class="btn">Skills</a>
+        <a href="#contact" class="btn">Contact</a>
+        <button id="themeToggle" class="btn" title="Toggle light/dark">Toggle theme</button>
+      </nav>
+    </header>
+
+    <section class="hero fade-in" aria-labelledby="intro-title">
+      <div class="intro">
+        <h1 id="intro-title">Hi — I'm <span id="displayName">Your Name</span></h1>
+        <p class="muted">I'm a student studying Computer Science. I enjoy building web apps, learning ML, and turning ideas into working projects. Below are a few projects and ways to contact me.</p>
+
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="pill" href="#projects">See projects</a>
+          <a class="pill" href="#contact">Get in touch</a>
+          <a class="pill" id="downloadResume">Download resume</a>
+        </div>
+
+        <div style="margin-top:18px">
+          <strong>Quick links</strong>
+          <div class="muted" style="margin-top:6px">GitHub • LinkedIn • Blog (add your links)</div>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <div class="avatar">YN</div>
+        <div style="font-weight:700">Your Name</div>
+        <div class="muted" style="font-size:13px">Student • Developer • Designer</div>
+        <div class="cta-row">
+          <a class="pill">Available for internships</a>
+        </div>
+        <div style="margin-top:12px;text-align:left">
+          <div class="muted" style="font-size:13px">Email</div>
+          <div style="font-weight:700">youremail@example.com</div>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <section class="card" id="projects">
+        <h2>Selected Projects</h2>
+        <p class="muted">A few highlights — click any project to open details.</p>
+        <div class="projects-grid" style="margin-top:12px">
+          <article class="project" tabindex="0" role="button" data-title="Project A" data-desc="A short description of Project A. Built with HTML, CSS, JS." onclick="openProject(event)">
+            <strong>Project A</strong>
+            <div class="muted">Web app • 2024</div>
+            <h3>Interactive Todo app</h3>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">LocalStorage</span></div>
+          </article>
+
+          <article class="project" tabindex="0" role="button" data-title="Project B" data-desc="A data-analysis project using Python and pandas." onclick="openProject(event)">
+            <strong>Project B</strong>
+            <div class="muted">Data • 2024</div>
+            <h3>Dataset explorer</h3>
+            <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Visualization</span></div>
+          </article>
+
+          <article class="project" tabindex="0" role="button" data-title="Project C" data-desc="A small machine learning toy model trained on toy data." onclick="openProject(event)">
+            <strong>Project C</strong>
+            <div class="muted">ML • 2025</div>
+            <h3>Image classifier (demo)</h3>
+            <div class="tags"><span class="tag">ML</span><span class="tag">TensorFlow</span><span class="tag">Demo</span></div>
+          </article>
+
+          <article class="project" tabindex="0" role="button" data-title="Project D" data-desc="A simple game made with canvas and vanilla JS." onclick="openProject(event)">
+            <strong>Project D</strong>
+            <div class="muted">Game • 2023</div>
+            <h3>Snake clone</h3>
+            <div class="tags"><span class="tag">Canvas</span><span class="tag">JavaScript</span></div>
+          </article>
+        </div>
+      </section>
+
+      <aside>
+        <section class="card" id="skills">
+          <h2>Skills</h2>
+          <p class="muted">Familiar tools, languages and frameworks.</p>
+          <div style="margin-top:12px">
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><div>JavaScript</div><div class="muted">80%</div></div>
+              <div class="meter" aria-hidden><i style="width:80%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><div>Python</div><div class="muted">75%</div></div>
+              <div class="meter" aria-hidden><i style="width:75%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><div>React</div><div class="muted">65%</div></div>
+              <div class="meter" aria-hidden><i style="width:65%"></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><div>Data Analysis</div><div class="muted">70%</div></div>
+              <div class="meter" aria-hidden><i style="width:70%"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="contact" style="margin-top:12px">
+          <h2>Contact</h2>
+          <p class="muted">Send a short message — this demo doesn't actually send email.</p>
+          <form id="contactForm" onsubmit="return handleContact(event)">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" placeholder="Email" type="email" required />
+            <textarea id="message" placeholder="Message" required></textarea>
+            <button class="primary" type="submit">Send message</button>
+          </form>
+          <div id="formStatus" class="muted" style="margin-top:8px"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> Your Name — Student Portfolio</div>
+      <div class="muted">Made with HTML • CSS • JavaScript</div>
+    </footer>
+  </div>
+
+  <!-- modal for project details -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="panel">
+      <button aria-label="Close" onclick="closeModal()" style="float:right">✕</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" class="muted"></p>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <a id="viewRepo" class="pill">View repo</a>
+        <a id="liveDemo" class="pill">Live demo</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Small interactive behaviour for the portfolio
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme (light/dark) toggle stored in localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    function setLightMode(on){
+      if(on){
+        document.documentElement.style.colorScheme = 'light';
+        document.body.style.background = '#f7fafc';
+        document.body.style.color = '#071022';
+      } else {
+        document.documentElement.style.colorScheme = 'dark';
+        document.body.style.background = 'linear-gradient(180deg,#071028 0%, #0b1320 100%)';
+        document.body.style.color = '#e6eef8';
+      }
+      localStorage.setItem('lightMode', on ? '1' : '0');
+    }
+    themeToggle.addEventListener('click', ()=>{
+      const on = localStorage.getItem('lightMode') === '1';
+      setLightMode(!on);
+    });
+    // initialize theme
+    setLightMode(localStorage.getItem('lightMode') === '1');
+
+    // Project modal
+    function openProject(e){
+      const el = e.currentTarget || e.target;
+      const title = el.dataset.title || 'Project';
+      const desc = el.dataset.desc || '';
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modal').classList.add('open');
+      document.getElementById('modal').setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      document.getElementById('modal').classList.remove('open');
+      document.getElementById('modal').setAttribute('aria-hidden','true');
+    }
+    document.getElementById('modal').addEventListener('click', (ev)=>{ if(ev.target === ev.currentTarget) closeModal(); });
+
+    // Contact form (demo)
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+      if(!name || !email || !message){ status.textContent = 'Please fill all fields.'; return false; }
+      // Fake send (replace with real API integration)
+      status.textContent = 'Thanks ' + name + '! (This demo does not send a real message.)';
+      e.target.reset();
+      return false;
+    }
+
+    // Resume download: creates a simple PDF-like file (text) dynamically for demo
+    document.getElementById('downloadResume').addEventListener('click', ()=>{
+      const content = `Your Name\nStudent — Computer Science\n\nEducation:\n- BSc Computer Science, University\n\nProjects:\n- Project A — Interactive Todo app\n- Project B — Dataset explorer\n\nContact: youremail@example.com`;
+      const blob = new Blob([content], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Resume-YourName.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Make keyboard-friendly
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') closeModal();
+    });
+
+    // Simple accessibility improvements
+    (function setDisplayName(){
+      const name = localStorage.getItem('portfolioName');
+      if(name) document.getElementById('displayName').textContent = name;
+    })();
+
+    // For demonstration: populate localStorage fields if empty
+    if(!localStorage.getItem('portfolioName')) localStorage.setItem('portfolioName', 'Your Name');
+
+  </script>
+</body>
+</html>
